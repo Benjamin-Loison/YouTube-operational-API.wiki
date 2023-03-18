@@ -1,0 +1,35 @@
+# Install your own instance of the API on a nginx web server:
+
+1. If not already hosting a nginx website, run in a terminal:
+
+On Linux (Ubuntu, Debian and Mint):
+
+```sh
+sudo apt install nginx php-fpm
+```
+
+Configure nginx by running:
+
+```sh
+sudo sed -i -e{56,57,60,63}'s/#//g' -e 's/php7.4-fpm/php-fpm/g;s/index index.html/index index.php index.html/g' /etc/nginx/sites-available/default
+endpoints=("search" "videos" "playlists" "playlistItems" "channels" "community" "webhooks" "commentThreads" "lives" "liveChats"); for endpoint in "${endpoints[@]}"; do sudo sed -i "65i\ \tlocation = /YouTube-operational-API/$endpoint {\n\t\trewrite ^(.*)$ /YouTube-operational-API/$endpoint.php;\n\t}\n" /etc/nginx/sites-available/default; done
+sudo service nginx reload
+```
+
+2. Now that you are hosting a website, get the current working directory of your terminal into the folder that is online by using:
+
+```sh
+cd /var/www/html/
+```
+
+3. Clone this repository by using:
+
+```sh
+git clone https://github.com/Benjamin-Loison/YouTube-operational-API
+```
+
+4. Verify that your API instance is reachable by trying to access: http://localhost/YouTube-operational-API
+
+Note that the following features may be unsupported:
+- CORS (cf [this `.htaccess` section](https://github.com/Benjamin-Loison/YouTube-operational-API/blob/dda79e7b8f76ed128085c6b3c3da43a331e0f99b/.htaccess#L15-L17))
+- the no-key service (cf [this `.htaccess` section](https://github.com/Benjamin-Loison/YouTube-operational-API/blob/dda79e7b8f76ed128085c6b3c3da43a331e0f99b/ytPrivate/.htaccess))
