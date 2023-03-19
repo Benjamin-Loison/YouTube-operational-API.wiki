@@ -12,7 +12,7 @@ sudo apt install nginx php-fpm
 
 <!-- endpoints are from https://github.com/Benjamin-Loison/YouTube-operational-API/blob/dda79e7b8f76ed128085c6b3c3da43a331e0f99b/.htaccess#L4-L13 -->
 ```sh
-sudo sed -i -e{56,57,60,63}'s/#//g' -e 's/php7.4-fpm/php-fpm/g;s/index index.html/index index.php index.html/g;65i\ \tlocation = /YouTube-operational-API/ytPrivate/keys.txt {\n\t\tdeny all;\n\t}\n' /etc/nginx/sites-available/default
+sudo sed -i -e{56,57,60,63}'s/#//g' -e 's/php7.4-fpm/php-fpm/g;s/index index.html/index index.php index.html/g;65i\ \tlocation = /YouTube-operational-API/ytPrivate/keys.txt {\n\t\tdeny all;\n\t}\n;65i\ \tlocation ~ /YouTube-operational-API/noKey {\n\t\trewrite ^(.*)$ /YouTube-operational-API/noKey/index.php;\n\t}\n' /etc/nginx/sites-available/default
 endpoints=("search" "videos" "playlists" "playlistItems" "channels" "community" "webhooks" "commentThreads" "lives" "liveChats"); for endpoint in "${endpoints[@]}"; do sudo sed -i "65i\ \tlocation = /YouTube-operational-API/$endpoint {\n\t\trewrite ^(.*)$ /YouTube-operational-API/$endpoint.php;\n\t}\n" /etc/nginx/sites-available/default; done
 sudo service nginx reload
 ```
