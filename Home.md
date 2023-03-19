@@ -32,3 +32,5 @@ git clone https://github.com/Benjamin-Loison/YouTube-operational-API
 5. Verify that your API instance is reachable by trying to access: http://localhost/YouTube-operational-API
 
 Note that the CORS feature may be unsupported (cf [this `.htaccess` section](https://github.com/Benjamin-Loison/YouTube-operational-API/blob/dda79e7b8f76ed128085c6b3c3da43a331e0f99b/.htaccess#L15-L17)).
+
+This tutorial is known to work on Linux Mint, verifying its compatibility with Debian and Ubuntu should be done.
