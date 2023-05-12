@@ -14,6 +14,19 @@ sudo apt install nginx php-fpm
 ```sh
 sudo sed -i -e{56,57,60,63}'s/#//g' -e 's/php7.4-fpm/php-fpm/g;s/index index.html/index index.php index.html/g;65i\ \tlocation = /YouTube-operational-API/ytPrivate/keys.txt {\n\t\tdeny all;\n\t}\n;65i\ \tlocation ~ /YouTube-operational-API/noKey {\n\t\trewrite ^(.*)$ /YouTube-operational-API/noKey/index.php;\n\t}\n' /etc/nginx/sites-available/default
 sudo sed -i "65i\ \trewrite ^/YouTube-operational-API/(search|videos|playlists|playlistItems|channels|community|webhooks|commentThreads|lives|liveChats)$ /YouTube-operational-API/$1.php;\n" /etc/nginx/sites-available/default
+```
+
+If you're also interested in having your own no-key endpoint (then you have to provide it YouTube Data API v3 keys), then add to `/etc/nginx/sites-available/default`:
+
+```
+    location ~ ytPrivate/keys.txt {
+        deny all;
+    }
+
+    rewrite ^/noKey/ /noKey/index.php;
+```
+
+```h
 sudo service nginx reload
 ```
 
