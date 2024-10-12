@@ -2,7 +2,5 @@ Different limits apply to web-scraping endpoints and the no-key service.
 
 # No-key service limits:
 
-Contrarily to the web-scraping endpoints, the no-key service is only working on [the official YouTube operational API instance](https://github.com/Benjamin-Loison/YouTube-operational-API/wiki/Glossary/cdb2596025870686bd714c6d0d408ebe5a25a1f2#official-instance). To complete its description:
-- currently with my every minute verification requests to it I sometimes notice empty responses, this is maybe due to its massive usage (see [this Git issue comment](https://github.com/Benjamin-Loison/YouTube-operational-API/issues/165#issuecomment-1986871179) for more details).
-- on https://yt.lemnoslife.com there is the mention *I may add in the future limitation per IP etc if the quota need to be better shared among the persons using this API.* but this is actually not planned, as [I suspect that technical work can improve the situation](https://github.com/Benjamin-Loison/YouTube-operational-API/issues/165#issuecomment-1797064557).
-- in theory we could miss YouTube Data API v3 quota, due to too much use or Google willing to stop my service, but as missing YouTube Data API v3 quota happened a few rare times in the past, I improved my way of getting quota and [currently we have never been having that order of magnitude of quota](https://github.com/Benjamin-Loison/YouTube-operational-API/issues/237#issuecomment-1947685114). Hence, concerning the YouTube Data API v3 we should not have any quota issue for a very long time.
+Contrarily to the web-scraping endpoints, the no-key service is does not work out of the box. To complete its description:
+- previously with my every minute verification requests to it I sometimes noticed empty responses, this was maybe due to its massive usage (see [this Git issue comment](https://github.com/Benjamin-Loison/YouTube-operational-API/issues/165#issuecomment-1986871179) for more details).
